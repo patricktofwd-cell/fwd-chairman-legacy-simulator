@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>上市公司主席・雙重槓桿跨代流動性試算器 | FWD × 大象 / 私銀融資</title>
+  <meta name="description" content="由健力士 3.18 億美元世界紀錄保單啟發：專為香港上市公司創辦人設計的雙重槓桿跨代流動性試算工具，支援大象 95% 免留存左盾右劍、創逸致富 II、非凡致富全齡段及非凡匯聚 IUL 即時試算。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #F8F7F4;
+      --card: #FFFFFF;
+      --foreground: #1C2526;
+      --muted-foreground: #526066;
+      --border: #DDD8CE;
+      --accent: #EEF4F2;
+      --primary: #0F3D32;
+      --primary-foreground: #FFFFFF;
+      --gold: #C9A227;
+      --orange: #E87722;
+      --success: #0F6B4F;
+      --warning: #C97A10;
+      --error: #B83A2D;
+      --chart-1: #0F3D32;
+      --chart-2: #C9A227;
+      --chart-3: #9BA5A3;
+      --chart-4: #E87722;
+    }
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang HK', 'Microsoft JhengHei', sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .tab-btn { transition: all 0.18s ease; }
+    input[type="range"] { cursor: pointer; accent-color: #0F3D32; }
+    .hero-gradient {
+      background: linear-gradient(135deg, #0F3D32 0%, #165445 62%, #1D6452 100%);
+    }
+  </style>
+</head>
+<body class="antialiased m-0 p-0">
+  <!-- Top Gold Accent -->
+  <div class="h-1.5 w-full" style="background: linear-gradient(90deg, #0F3D32 0%, #C9A227 50%, #E87722 100%);"></div>
+
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- Executive Hero Banner -->
+    <header class="hero-gradient rounded-2xl p-5 sm:p-7 shadow-md text-white relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 relative z-10">
+        <div class="space-y-2.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-3 py-1 rounded-full font-bold text-white" style="background-color: #E87722;">
+              健力士世界紀錄 US$3.18 億保單啟發
+            </span>
+            <span class="px-2.5 py-1 rounded-full border border-white/25 text-white/90 bg-white/10">
+              2026-11-13 最新銀行融資基準
+            </span>
+            <span class="px-2.5 py-1 rounded-full border border-white/25 text-white/90 bg-white/10">
+              官方建議書實測模型
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            上市公司主席・雙重槓桿跨代流動性試算器
+          </h1>
+          <p class="text-xs sm:text-sm text-white/85 max-w-3xl leading-relaxed">
+            唔沽公司股票、唔鎖死銀行留存——即時比較「<strong class="text-amber-200">100% 大象 95% 免留存左盾右劍</strong>」、「<strong class="text-amber-200">創逸致富 II</strong>」、「<strong class="text-amber-200">私銀非凡致富 IUL（45–65 歲男女全齡段）</strong>」與「<strong class="text-amber-200">非凡匯聚 IUL</strong>」，一鍵睇清 Day-1 淨身故現金池及 10 年 / 20 年生人退保盈虧。
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-3 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-white/20">
+          <div class="lg:text-right">
+            <div class="text-xs text-amber-200 font-medium">專屬財富架構顧問</div>
+            <div class="text-base font-bold text-white tracking-wide">TO WAI TING PATRICK</div>
+            <div class="text-xs text-white/80">2026 MDRT 核准會員｜FWD HK</div>
+          </div>
+          <a href="files/FWD_%E4%B8%8A%E5%B8%82%E5%85%AC%E5%8F%B8%E4%B8%BB%E5%B8%AD_%E9%9B%99%E9%87%8D%E6%A7%93%E6%A1%BF%E5%82%B3%E6%89%BF%E6%96%B9%E6%A1%88_20261216.pptx"
+             download="FWD_上市公司主席_雙重槓桿傳承方案_20261216.pptx"
+             class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold shadow-sm transition hover:opacity-95"
+             style="background-color: #C9A227; color: #0F3D32;">
+            <span>📥 下載 9 頁 Executive 簡報 (.pptx)</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Strategy Mode Tabs -->
+    <div class="overflow-x-auto pb-1">
+      <div id="modeTabs" class="inline-flex min-w-full sm:grid sm:grid-cols-4 gap-2.5">
+        <button data-mode="combo" class="tab-btn text-left px-3.5 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] min-w-[215px] sm:min-w-0 shadow-sm">
+          <div class="text-xs sm:text-sm font-bold text-[var(--primary)]">🏆 大象 50/50 左盾右劍</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">創逸致富 II + 非凡匯聚｜100% 大象即批</div>
+        </button>
+        <button data-mode="gf2" class="tab-btn text-left px-3.5 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] min-w-[215px] sm:min-w-0 shadow-sm">
+          <div class="text-xs sm:text-sm font-bold text-[var(--primary)]">🛡️ 創逸致富(豐裕版) II</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">大象 95% 免留存｜免 PI・永不斷單</div>
+        </button>
+        <button data-mode="if" class="tab-btn text-left px-3.5 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] min-w-[215px] sm:min-w-0 shadow-sm">
+          <div class="text-xs sm:text-sm font-bold text-[var(--primary)]">💎 非凡致富 (保障型 IUL)</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">私銀融資｜45–65 歲男女全齡段實數</div>
+        </button>
+        <button data-mode="iw" class="tab-btn text-left px-3.5 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] min-w-[215px] sm:min-w-0 shadow-sm">
+          <div class="text-xs sm:text-sm font-bold text-[var(--primary)]">📈 非凡匯聚 (儲蓄型 IUL)</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">大象 95% 免留存｜高息差複利滾存</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Interactive Control Panel -->
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-4 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-sm font-bold text-[var(--primary)]">參數設定與即時壓力測試</span>
+          <span id="bankBadge" class="text-xs px-2.5 py-0.5 rounded-full font-medium" style="background-color: #EEF4F2; color: #0F3D32;"></span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <button id="presetCut" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--accent)] font-medium">減息 3.5%</button>
+          <button id="presetBase" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--accent)] font-medium">現行 4.5%</button>
+          <button id="presetStress" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-white hover:bg-[var(--accent)] font-medium">加息 5.5%</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Scale Slider -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs">
+            <span class="text-[var(--muted-foreground)]">方案規模倍數（原單×N）</span>
+            <span id="scaleVal" class="font-bold tabular-nums text-[var(--foreground)]">8x</span>
+          </div>
+          <input id="scaleSlider" type="range" min="1" max="20" step="1" value="8" class="w-full" />
+          <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+            <span>1x (HK$975萬)</span>
+            <span>8x (HK$7,800萬)</span>
+            <span>20x (HK$1.95億)</span>
+          </div>
+        </div>
+
+        <!-- Age & Gender -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs">
+            <span class="text-[var(--muted-foreground)]">被保人性別 / 實齡</span>
+            <span id="ageNote" class="text-xs font-semibold text-[var(--foreground)]">60 歲男 (61 ANB)</span>
+          </div>
+          <div class="flex gap-2">
+            <select id="genderSelect" class="w-1/3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs px-2 py-1.5 font-medium">
+              <option value="M" selected>男</option>
+              <option value="F">女</option>
+            </select>
+            <select id="ageSelect" class="w-2/3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs px-2 py-1.5 font-medium">
+              <option value="45">45 歲（46 ANB）</option>
+              <option value="50">50 歲（51 ANB）</option>
+              <option value="55">55 歲（56 ANB）</option>
+              <option value="60" selected>60 歲（61 ANB）</option>
+              <option value="65">65 歲（66 ANB）</option>
+            </select>
+          </div>
+          <div id="ageHint" class="text-xs text-[var(--muted-foreground)]">全齡段切換適用於《非凡致富》</div>
+        </div>
+
+        <!-- LTV Slider -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs">
+            <span class="text-[var(--muted-foreground)]">銀行融資成數（按首日 CSV）</span>
+            <span id="ltvVal" class="font-bold tabular-nums text-[var(--foreground)]">95%</span>
+          </div>
+          <input id="ltvSlider" type="range" min="70" max="95" step="5" value="95" class="w-full" />
+          <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+            <span>70%</span>
+            <span>90% (私銀)</span>
+            <span>95% (大象)</span>
+          </div>
+        </div>
+
+        <!-- Interest Rate Slider -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs">
+            <span class="text-[var(--muted-foreground)]">融資年總息費（含年費）</span>
+            <span id="rateVal" class="font-bold tabular-nums text-[var(--foreground)]">4.50%</span>
+          </div>
+          <input id="rateSlider" type="range" min="3.0" max="6.0" step="0.25" value="4.5" class="w-full" />
+          <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+            <span>3.0%</span>
+            <span>4.5% (大象 Cap)</span>
+            <span>6.0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scenario Selector -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)]">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-[var(--muted-foreground)] font-semibold">回報情境（區分保證與非保證）：</span>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+            <input type="radio" name="scenario" value="base" checked style="accent-color:#0F3D32;" />
+            <span>穩健預期（7.6% / 現行分紅）</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+            <input type="radio" name="scenario" value="opt" style="accent-color:#0F3D32;" />
+            <span>樂觀情境（9.0% / 樂觀分紅）</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+            <input type="radio" name="scenario" value="guar" style="accent-color:#0F3D32;" />
+            <span>極端壓力測試（保證基礎 / 0% 指數）</span>
+          </label>
+        </div>
+        <div id="elebankCapAlert" class="text-xs font-semibold"></div>
+      </div>
+    </section>
+
+    <!-- 4 Big KPI Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="rounded-2xl border-2 bg-[var(--card)] p-4 space-y-1 shadow-sm" style="border-color: #0F3D32;">
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">主席首期淨本金（HKD）</div>
+        <div id="kpiOutlay" class="text-2xl font-extrabold tabular-nums text-[var(--primary)]">--</div>
+        <div id="kpiOutlaySub" class="text-xs text-[var(--muted-foreground)] tabular-nums">--</div>
+      </div>
+      <div class="rounded-2xl border-2 bg-[var(--card)] p-4 space-y-1 shadow-sm" style="border-color: #E87722;">
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">Day-1 扣貸款後淨身故池</div>
+        <div id="kpiNetDB" class="text-2xl font-extrabold tabular-nums" style="color: #E87722;">--</div>
+        <div id="kpiNetDBSub" class="text-xs text-[var(--muted-foreground)] tabular-nums">--</div>
+      </div>
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-1 shadow-sm">
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">第 10 年生人退保淨盈虧</div>
+        <div id="kpiY10" class="text-2xl font-extrabold tabular-nums">--</div>
+        <div id="kpiY10Sub" class="text-xs text-[var(--muted-foreground)] tabular-nums">--</div>
+      </div>
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-1 shadow-sm">
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">第 20 年生人退保淨盈虧</div>
+        <div id="kpiY20" class="text-2xl font-extrabold tabular-nums">--</div>
+        <div id="kpiY20Sub" class="text-xs text-[var(--muted-foreground)] tabular-nums">--</div>
+      </div>
+    </section>
+
+    <!-- Visual Charts Row -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Chart 1: Timeline Projection -->
+      <div class="lg:col-span-7 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-[var(--primary)]">生人退保淨權益 vs 累計現金投入（第 1 / 5 / 10 / 15 / 20 年）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">扣還銀行貸款後，比較「實袋淨退保值」與「首期＋累計利息總成本」（單位：百萬港元 HK$M）</p>
+          </div>
+          <div class="flex items-center gap-3 text-xs">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#0F3D32;"></span>實袋淨權益（正回報）</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#E87722;"></span>未回本階段</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#9BA5A3;"></span>累計本金+利息</span>
+          </div>
+        </div>
+        <div id="timelineChart" class="w-full overflow-x-auto"></div>
+        <div id="strategyInsight" class="rounded-xl p-3.5 text-xs leading-relaxed border" style="background-color: #EEF4F2; border-color: #0F3D32; color: #1C2526;"></div>
+      </div>
+
+      <!-- Chart 2: Husband vs Wife & Age Cost of Waiting -->
+      <div class="lg:col-span-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3 shadow-sm">
+        <div>
+          <h2 class="text-sm font-bold text-[var(--primary)]">《非凡致富》全齡段槓桿與「主席 vs 太太」慳費對比</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">同享 US$1,000 萬（HK$7,800 萬）保額，私銀 90% LTV 所需首期淨本金（HK$ 萬）</p>
+        </div>
+        <div id="ageChart" class="w-full overflow-x-auto"></div>
+        <div class="rounded-xl p-3.5 text-xs leading-relaxed space-y-1 border" style="background-color: #F5EFDC; border-color: #C9A227;">
+          <div class="font-bold" style="color: #0F3D32;">👑 主席傳承隱藏神技：改寫較年輕太太做被保人</div>
+          <div style="color: #1C2526;">
+            以 <strong>60 歲男主席</strong>（保費 US$241.2萬／首期 HK$606萬）改寫 <strong>50 歲太太</strong>（保費 US$122.7萬／首期 HK$325萬）為例：同樣鎖定 HK$7,800 萬免稅現金池，<strong>直接慳足 HK$924 萬保費</strong>，即時身故槓桿由 <strong>10.8 倍暴升至 22.1 倍</strong>！
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detailed Breakdown Table -->
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-bold text-[var(--primary)]">詳細財務結構與 10 年 / 20 年逐項拆解表（HKD）</h2>
+        <span id="tableSubtitle" class="text-xs text-[var(--muted-foreground)]"></span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs border-collapse">
+          <thead>
+            <tr class="border-b-2 border-[var(--border)] text-left text-[var(--muted-foreground)]">
+              <th class="py-2.5 pr-3 font-bold">年度（年齡）</th>
+              <th class="py-2.5 px-3 font-bold text-right">保單退保價值</th>
+              <th class="py-2.5 px-3 font-bold text-right">扣貸款後淨權益</th>
+              <th class="py-2.5 px-3 font-bold text-right">累計本金＋利息</th>
+              <th class="py-2.5 px-3 font-bold text-right">生人退保淨盈虧</th>
+              <th class="py-2.5 px-3 font-bold text-right">融資生人 IRR</th>
+              <th class="py-2.5 pl-3 font-bold text-right">扣貸款淨身故池</th>
+            </tr>
+          </thead>
+          <tbody id="detailRows" class="divide-y divide-[var(--border)] tabular-nums"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Market Reference: Key Financing Routes -->
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-bold text-[var(--primary)]">市場常見「指定 18+ 家人受益人」融資渠道參考（免遺產承辦凍結）</h2>
+        <span class="text-xs text-[var(--muted-foreground)]">實際息率、成數及資格以相關銀行最新審批為準</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm text-[var(--primary)]">大象銀行 EleBank</span>
+            <span class="px-2 py-0.5 rounded-full text-white text-xs font-bold" style="background-color:#0F3D32;">95% 免留存首選</span>
+          </div>
+          <div class="text-[var(--muted-foreground)]">支援產品參考：<strong>創逸致富 II</strong>、創逸致富豐盛版、<strong>非凡匯聚 IUL</strong>、智盈超凡 / V</div>
+          <div class="grid grid-cols-2 gap-1 pt-1 tabular-nums">
+            <div>參考額度：<strong>最高 HK$5,000萬</strong></div>
+            <div>留存要求：<strong>豁免</strong></div>
+            <div>息口參考：<strong>P-Cap 4.25%</strong> (+年費)</div>
+            <div>受益人：<strong>✅ 可指定 18+</strong></div>
+          </div>
+          <div class="text-[var(--muted-foreground)] pt-1">註：開戶及保融易可同步申請；大額貸款須按銀行要求查冊及審批。</div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm text-[var(--primary)]">星展銀行 DBS</span>
+            <span class="px-2 py-0.5 rounded-full text-white text-xs font-bold" style="background-color:#E87722;">低息上限參考</span>
+          </div>
+          <div class="text-[var(--muted-foreground)]">支援產品參考：創逸致富豐盛版、智盈超凡、智盈匯聚 V（全新理財客戶）</div>
+          <div class="grid grid-cols-2 gap-1 pt-1 tabular-nums">
+            <div>參考額度：<strong>HK$100萬–2,316萬</strong></div>
+            <div>留存要求：<strong>按貸款額配置</strong></div>
+            <div>息口參考：<strong>首5年低息 P-Cap</strong></div>
+            <div>受益人：<strong>✅ 可指定 18+</strong></div>
+          </div>
+          <div class="text-[var(--muted-foreground)] pt-1">註：20–64 歲最高 90% LTV（65–69 歲調整為 70%）；支援美元貸款。</div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm text-[var(--primary)]">私人銀行 Private Bank</span>
+            <span class="px-2 py-0.5 rounded-full text-xs font-bold" style="background-color:#F5EFDC; color:#0F3D32;">非凡致富 / 超巨額</span>
+          </div>
+          <div class="text-[var(--muted-foreground)]">支援架構：<strong>非凡致富 (保障型 IUL)</strong>、法團持有人 (Corporate IUL) 及大額度身方案</div>
+          <div class="grid grid-cols-2 gap-1 pt-1 tabular-nums">
+            <div>參考額度：<strong>US$500萬–1億+</strong></div>
+            <div>質押彈性：<strong>可配股債 Top-up</strong></div>
+            <div>參考成數：<strong>85%–90% LTV</strong></div>
+            <div>架構對接：<strong>可配合家族信託</strong></div>
+          </div>
+          <div class="text-[var(--muted-foreground)] pt-1">註：《非凡致富》不屬零售銀行標準名單，建議由私人銀行整包評估。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA + Compliance Footer -->
+    <footer class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+        <div>
+          <div class="text-sm font-bold text-[var(--primary)]">預約一對一保密架構評估｜TO WAI TING PATRICK</div>
+          <div class="text-xs text-[var(--muted-foreground)]">2026「百萬圓桌會」MDRT 核准會員｜富衛香港 (Unit 45024)</div>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <a href="tel:+85290288328" class="px-3.5 py-2 rounded-xl font-bold text-white" style="background-color:#0F3D32;">📞 +852 9028 8328</a>
+          <a href="mailto:PATRICK.WT.TO@FWDLIFE.COM.HK" class="px-3.5 py-2 rounded-xl font-bold border border-[var(--border)] text-[var(--primary)] bg-[var(--background)]">✉️ PATRICK.WT.TO@FWDLIFE.COM.HK</a>
+        </div>
+      </div>
+      <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <strong>重要合規與風險披露：</strong>本互動試算器根據富衛人壽（百慕達）有限公司於 2026 年 12 月編印之產品建議書樣本（地區 A+、非吸煙）及市場常見保費融資假設編製，僅作理財概念討論與情境模擬，並不構成要約、保證回報或投資建議。指數型萬用壽險（《非凡致富》及《非凡匯聚》）屬香港類別 C 相連長期業務，僅限「個人專業投資者（PI，須持有不少於 HK$800 萬合資格投資組合證明）」由持 IIQE 卷五牌照之顧問銷售。保費融資涉及銀行浮動利率風險、非保證紅利／指數表現波動（最壞情況下指數派息率為 0%，《非凡致富》在極端情況下或會提早終止）、流動性鎖定及銀行條款重估風險；過往分紅實現率並不保證未來表現，客戶應預留 2–3 年利息儲備並以相關保險公司及銀行最終書面批核文件為準。
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const FX_IN = 7.85;
+    const FX_OUT = 7.75;
+    const FX_DB = 7.80;
+
+    const IF_DATA = {
+      M: {
+        45: { anb: 46, prem: 123758, d1: 92233.38,  guar: {1:90638, 5:82180, 10:79299, 15:71520, 20:63512},  base: {1:96711, 5:115866, 10:156488, 15:208775, 20:282510}, opt: {1:98311, 5:125960, 10:183714, 15:265193, 20:388086}, exact: true },
+        50: { anb: 51, prem: 168500, d1: 126375.00, guar: {1:122000, 5:110500, 10:104000, 15:91000, 20:74000}, base: {1:132000, 5:157500, 10:211500, 15:280000, 20:374500}, opt: {1:134200, 5:171200, 10:248500, 15:357000, 20:520000}, exact: false },
+        55: { anb: 56, prem: 224988, d1: 169290.40, guar: {1:166338, 5:150028, 10:140426, 15:117851, 20:85239}, base: {1:177377, 5:211307, 10:281013, 15:368363, 20:488057}, opt: {1:180285, 5:229674, 10:330668, 15:471819, 20:684362}, exact: true },
+        60: { anb: 61, prem: 301560, d1: 227181.57, guar: {1:222946, 5:199355, 10:182842, 15:142989, 20:70155}, base: {1:237733, 5:281432, 10:371431, 15:481057, 20:623926}, opt: {1:241628, 5:306041, 10:438130, 15:621261, 20:896632}, exact: true },
+        65: { anb: 66, prem: 398007, d1: 301215.77, guar: {1:295393, 5:262675, 10:233498, 15:156091, 20:0},     base: {1:314897, 5:371201, 10:484698, 15:614864, 20:774417}, opt: {1:320037, 5:403756, 10:573696, 15:806377, 20:1168977}, exact: true }
+      },
+      F: {
+        45: { anb: 46, prem: 112616, d1: 83274.97,  guar: {1:81830, 5:74228, 10:72372, 15:67075, 20:63763},    base: {1:87357, 5:104881, 10:142629, 15:192117, 20:263675}, opt: {1:88813, 5:114065, 10:167403, 15:243454, 20:359714}, exact: true },
+        50: { anb: 51, prem: 153428, d1: 112600.46, guar: {1:110611, 5:100123, 10:97556, 15:89299, 20:79496},  base: {1:118140, 5:141890, 10:193330, 15:259889, 20:352797}, opt: {1:120124, 5:154406, 10:227112, 15:330000, 20:484491}, exact: true },
+        55: { anb: 56, prem: 204960, d1: 151483.71, guar: {1:149026, 5:135717, 10:131983, 15:117308, 20:93668}, base: {1:159089, 5:191698, 10:260862, 15:348045, 20:465705}, opt: {1:161739, 5:208473, 10:306316, 15:442936, 20:645618}, exact: true },
+        60: { anb: 61, prem: 278622, d1: 205551.93, guar: {1:202049, 5:182769, 10:173492, 15:144507, 20:84404}, base: {1:215722, 5:258835, 10:348784, 15:459204, 20:599724}, opt: {1:219325, 5:281633, 10:410683, 15:589193, 20:851623}, exact: true },
+        65: { anb: 66, prem: 372665, d1: 276575.93, guar: {1:271728, 5:243763, 10:224236, 15:161073, 20:13033}, base: {1:290009, 5:345627, 10:460010, 15:591226, 20:746872}, opt: {1:294825, 5:376171, 10:543419, 15:770080, 20:1112007}, exact: true }
+      }
+    };
+
+    const GF2_61M = {
+      prem: 316362.50, sa: 1250000, d1: 259425,
+      guar: {1:259425, 5:259425, 10:259425, 15:259425, 20:316362},
+      base: {1:259675, 5:302022, 10:349891, 15:376838, 20:471803},
+      opt:  {1:259937, 5:346375, 10:444208, 15:499537, 20:634667},
+      db:   {1:1250250, 5:1252597, 10:1254216, 15:1261163, 20:1266690}
+    };
+
+    const IW_BASE = {
+      prem: 301560, d1: 249869.98,
+      guar: {1:253929, 5:278362, 10:319250, 15:344581, 20:371241},
+      base: {1:266353, 5:351185, 10:497948, 15:675515, 20:919278},
+      opt:  {1:270247, 5:376672, 10:569618, 15:827224, 20:1205582}
+    };
+
+    let state = { mode: 'combo', scale: 8, gender: 'M', age: 60, ltv: 95, rate: 4.5, scenario: 'base' };
+
+    function calcIRR(outlay, annInt, endVal, years) {
+      if (endVal <= 0) return -1;
+      let lo = -0.95, hi = 3.0;
+      for (let i = 0; i < 90; i++) {
+        const mid = (lo + hi) / 2;
+        let npv = -outlay + endVal / Math.pow(1 + mid, years);
+        for (let t = 1; t <= years; t++) npv -= annInt / Math.pow(1 + mid, t);
+        if (npv > 0) lo = mid; else hi = mid;
+      }
+      return (lo + hi) / 2;
+    }
+
+    function fmtHKM(val) {
+      const sign = val < 0 ? '-' : '';
+      const abs = Math.abs(val);
+      if (abs >= 1e7) return `${sign}HK$${(abs / 1e4).toLocaleString('en-US', {maximumFractionDigits: 0})}萬`;
+      return `${sign}HK$${(abs / 1e4).toLocaleString('en-US', {maximumFractionDigits: 1})}萬`;
+    }
+    function fmtSignHKM(val) {
+      const sign = val > 0 ? '+' : (val < 0 ? '-' : '');
+      const abs = Math.abs(val);
+      return `${sign}HK$${(abs / 1e4).toLocaleString('en-US', {maximumFractionDigits: 0})}萬`;
+    }
+
+    function computeModel() {
+      const { mode, scale, gender, age, ltv, rate, scenario } = state;
+      const ltvDec = ltv / 100, r = rate / 100;
+      const years = [1, 5, 10, 15, 20];
+      let premHKD, loanHKD, outlayHKD, saHKD, day1NetDB, bankText, isEleBank, rows = [];
+
+      if (mode === 'combo') {
+        const half = scale / 2;
+        isEleBank = true;
+        premHKD = (GF2_61M.prem * half + IW_BASE.prem * half) * FX_IN;
+        loanHKD = (GF2_61M.d1 * half + IW_BASE.d1 * half) * ltvDec * FX_OUT;
+        outlayHKD = premHKD - loanHKD;
+        saHKD = GF2_61M.sa * half * FX_DB;
+        day1NetDB = (GF2_61M.sa * half + IW_BASE.prem * half) * FX_DB - loanHKD;
+        bankText = '大象銀行 95% LTV（免留存・指定 18+ 受益人）';
+        rows = years.map(y => {
+          const csvHKD = (GF2_61M[scenario][y] * half + IW_BASE[scenario][y] * half) * FX_OUT;
+          const netEq = csvHKD - loanHKD;
+          const cumCost = outlayHKD + loanHKD * r * y;
+          const pl = netEq - cumCost;
+          const irr = calcIRR(outlayHKD, loanHKD * r, netEq, y);
+          const dbUSD = (scenario === 'guar' ? (y >= 20 ? GF2_61M.sa * 0.5 : GF2_61M.sa) : GF2_61M.db[y]) * half + Math.max(IW_BASE.prem, IW_BASE[scenario][y]) * half;
+          return { y, ageAt: 61 + y, csvHKD, netEq, cumCost, pl, irr, netDB: dbUSD * FX_DB - loanHKD };
+        });
+      } else if (mode === 'gf2') {
+        isEleBank = true;
+        premHKD = GF2_61M.prem * scale * FX_IN;
+        loanHKD = GF2_61M.d1 * scale * ltvDec * FX_OUT;
+        outlayHKD = premHKD - loanHKD;
+        saHKD = GF2_61M.sa * scale * FX_DB;
+        day1NetDB = saHKD - loanHKD;
+        bankText = '大象銀行 95% LTV（免留存・免 PI・指定 18+ 受益人）';
+        rows = years.map(y => {
+          const csvHKD = GF2_61M[scenario][y] * scale * FX_OUT;
+          const netEq = csvHKD - loanHKD;
+          const cumCost = outlayHKD + loanHKD * r * y;
+          const pl = netEq - cumCost;
+          const irr = calcIRR(outlayHKD, loanHKD * r, netEq, y);
+          const dbUSD = (scenario === 'guar' ? (y >= 20 ? GF2_61M.sa * 0.5 : (y >= 15 ? GF2_61M.sa * 0.75 : GF2_61M.sa)) : GF2_61M.db[y]) * scale;
+          return { y, ageAt: 61 + y, csvHKD, netEq, cumCost, pl, irr, netDB: dbUSD * FX_DB - loanHKD };
+        });
+      } else if (mode === 'if') {
+        isEleBank = false;
+        const d = IF_DATA[gender][age];
+        premHKD = d.prem * scale * FX_DB;
+        loanHKD = d.d1 * scale * ltvDec * FX_DB;
+        outlayHKD = premHKD - loanHKD;
+        saHKD = 1250000 * scale * FX_DB;
+        day1NetDB = saHKD - loanHKD;
+        bankText = '私人銀行 PB（90% LTV・須 PI + 卷五・支援全齡段）';
+        rows = years.map(y => {
+          const csvHKD = d[scenario][y] * scale * FX_DB;
+          const netEq = csvHKD - loanHKD;
+          const cumCost = outlayHKD + loanHKD * r * y;
+          const pl = netEq - cumCost;
+          const irr = calcIRR(outlayHKD, loanHKD * r, netEq, y);
+          const dbUSD = (scenario === 'guar' && d.guar[y] === 0) ? 0 : Math.max(1250000, d[scenario][y]) * scale;
+          return { y, ageAt: d.anb + y, csvHKD, netEq, cumCost, pl, irr, netDB: dbUSD === 0 ? 0 : dbUSD * FX_DB - loanHKD };
+        });
+      } else {
+        isEleBank = true;
+        premHKD = IW_BASE.prem * scale * FX_IN;
+        loanHKD = IW_BASE.d1 * scale * ltvDec * FX_OUT;
+        outlayHKD = premHKD - loanHKD;
+        saHKD = premHKD;
+        day1NetDB = IW_BASE.prem * scale * FX_DB - loanHKD;
+        bankText = '大象銀行 95% LTV（唯一支援 IUL・免留存・指定 18+ 受益人）';
+        rows = years.map(y => {
+          const csvHKD = IW_BASE[scenario][y] * scale * FX_OUT;
+          const netEq = csvHKD - loanHKD;
+          const cumCost = outlayHKD + loanHKD * r * y;
+          const pl = netEq - cumCost;
+          const irr = calcIRR(outlayHKD, loanHKD * r, netEq, y);
+          const dbUSD = Math.max(IW_BASE.prem, IW_BASE[scenario][y]) * scale;
+          return { y, ageAt: 61 + y, csvHKD, netEq, cumCost, pl, irr, netDB: dbUSD * FX_DB - loanHKD };
+        });
+      }
+      return { premHKD, loanHKD, outlayHKD, saHKD, day1NetDB, annInt: loanHKD * r, bankText, isEleBank, rows };
+    }
+
+    function renderTimelineSVG(model) {
+      const container = document.getElementById('timelineChart');
+      const W = 600, H = 240, padL = 56, padR = 16, padT = 24, padB = 34;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxVal = Math.max(...model.rows.map(r => Math.max(r.netEq, r.cumCost, 1))) * 1.16;
+      const minVal = Math.min(0, ...model.rows.map(r => r.netEq)) * 1.1;
+      const span = maxVal - minVal || 1;
+      const yPos = v => padT + plotH * (1 - (v - minVal) / span);
+      const yZero = yPos(0);
+
+      let grid = '';
+      for (let i = 0; i <= 4; i++) {
+        const v = minVal + (span * i / 4);
+        const y = yPos(v);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#DDD8CE" stroke-dasharray="3,3" stroke-width="1"/>`;
+        grid += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#526066" font-size="12">${(v / 1e6).toFixed(1)}M</text>`;
+      }
+
+      const groupW = plotW / model.rows.length;
+      const barW = Math.min(28, groupW * 0.30);
+      let bars = '';
+      model.rows.forEach((r, idx) => {
+        const cx = padL + groupW * idx + groupW / 2;
+        const eqTop = r.netEq >= 0 ? yPos(r.netEq) : yZero;
+        const eqH = Math.max(2, Math.abs(yPos(r.netEq) - yZero));
+        const eqFill = r.netEq >= r.cumCost ? '#0F3D32' : '#E87722';
+        bars += `<rect x="${cx - barW - 3}" y="${eqTop}" width="${barW}" height="${eqH}" rx="4" fill="${eqFill}" opacity="0.95"/>`;
+        bars += `<text x="${cx - barW/2 - 3}" y="${eqTop - 5}" text-anchor="middle" fill="#1C2526" font-size="12" font-weight="700">${(r.netEq / 1e6).toFixed(1)}</text>`;
+
+        const costTop = yPos(r.cumCost);
+        const costH = Math.max(2, Math.abs(yZero - costTop));
+        bars += `<rect x="${cx + 3}" y="${costTop}" width="${barW}" height="${costH}" rx="4" fill="#9BA5A3" opacity="0.80"/>`;
+        bars += `<text x="${cx + barW/2 + 3}" y="${costTop - 5}" text-anchor="middle" fill="#526066" font-size="12">${(r.cumCost / 1e6).toFixed(1)}</text>`;
+        bars += `<text x="${cx}" y="${H - 10}" text-anchor="middle" fill="#526066" font-size="12">Yr ${r.y} (${r.ageAt}歲)</text>`;
+      });
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[440px]">
+          ${grid}
+          <line x1="${padL}" y1="${yZero}" x2="${W - padR}" y2="${yZero}" stroke="#1C2526" stroke-opacity="0.45" stroke-width="1"/>
+          ${bars}
+        </svg>
+      `;
+    }
+
+    function renderAgeSVG() {
+      const container = document.getElementById('ageChart');
+      const W = 430, H = 225, padL = 52, padR = 14, padT = 22, padB = 34;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const ages = [45, 50, 55, 60, 65];
+      const mVals = ages.map(a => ((IF_DATA.M[a].prem - IF_DATA.M[a].d1 * 0.90) * 8 * FX_DB) / 1e4);
+      const fVals = ages.map(a => ((IF_DATA.F[a].prem - IF_DATA.F[a].d1 * 0.90) * 8 * FX_DB) / 1e4);
+      const maxV = Math.max(...mVals, ...fVals) * 1.18;
+      const yPos = v => padT + plotH * (1 - v / maxV);
+
+      let grid = '';
+      for (let i = 0; i <= 4; i++) {
+        const v = (maxV * i) / 4;
+        const y = yPos(v);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#DDD8CE" stroke-dasharray="3,3"/>`;
+        grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="#526066" font-size="12">${Math.round(v)}萬</text>`;
+      }
+
+      const gw = plotW / ages.length;
+      const bw = Math.min(22, gw * 0.32);
+      let bars = '';
+      ages.forEach((a, i) => {
+        const cx = padL + gw * i + gw / 2;
+        const ym = yPos(mVals[i]), yf = yPos(fVals[i]);
+        bars += `<rect x="${cx - bw - 2}" y="${ym}" width="${bw}" height="${padT + plotH - ym}" rx="3" fill="#0F3D32"/>`;
+        bars += `<text x="${cx - bw/2 - 2}" y="${ym - 4}" text-anchor="middle" fill="#0F3D32" font-size="12" font-weight="700">${Math.round(mVals[i])}</text>`;
+        bars += `<rect x="${cx + 2}" y="${yf}" width="${bw}" height="${padT + plotH - yf}" rx="3" fill="#C9A227"/>`;
+        bars += `<text x="${cx + bw/2 + 2}" y="${yf - 4}" text-anchor="middle" fill="#8C6D11" font-size="12" font-weight="700">${Math.round(fVals[i])}</text>`;
+        bars += `<text x="${cx}" y="${H - 10}" text-anchor="middle" fill="#526066" font-size="12">${a}歲</text>`;
+      });
+
+      container.innerHTML = `
+        <div class="flex items-center gap-4 text-xs mb-1">
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#0F3D32;"></span>男仕首期本金 (萬)</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#C9A227;"></span>女仕首期本金 (萬)</span>
+        </div>
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[340px]">
+          ${grid}
+          ${bars}
+        </svg>
+      `;
+    }
+
+    function updateUI() {
+      document.querySelectorAll('#modeTabs .tab-btn').forEach(btn => {
+        const active = btn.dataset.mode === state.mode;
+        btn.style.borderColor = active ? '#0F3D32' : '#DDD8CE';
+        btn.style.borderWidth = active ? '2px' : '1px';
+        btn.style.backgroundColor = active ? '#EEF4F2' : '#FFFFFF';
+      });
+
+      const genderEl = document.getElementById('genderSelect');
+      const ageEl = document.getElementById('ageSelect');
+      const isIF = state.mode === 'if';
+      genderEl.disabled = !isIF;
+      ageEl.disabled = !isIF;
+      genderEl.style.opacity = isIF ? '1' : '0.5';
+      ageEl.style.opacity = isIF ? '1' : '0.5';
+
+      document.getElementById('scaleVal').textContent =
+        `${state.scale}x（約 US$${(1.25 * state.scale).toFixed(2).replace(/\.00$/, '')}M / HK$${Math.round(975 * state.scale)}萬）`;
+      document.getElementById('ltvVal').textContent = `${state.ltv}%`;
+      document.getElementById('rateVal').textContent = `${state.rate.toFixed(2)}%`;
+
+      if (isIF) {
+        const d = IF_DATA[state.gender][state.age];
+        document.getElementById('ageNote').textContent = `${state.age} 歲${state.gender === 'M' ? '男' : '女'} (${d.anb} ANB)${d.exact ? '' : ' *推算'}`;
+        document.getElementById('ageHint').textContent = d.exact ? '✅ 官方建議書實測費率' : '⚠️ 51M 屬精算插值，其餘 9 組均為官方實數';
+      } else {
+        document.getElementById('ageNote').textContent = state.mode === 'iw' ? '男女同價・全齡適用' : '60 歲男 (61 ANB) 基準';
+        document.getElementById('ageHint').textContent = state.mode === 'iw' ? '✅ 非凡匯聚無 COI，全齡回報比例一致' : '✅ 基於 61M 創逸致富 II 官方建議書';
+      }
+
+      const model = computeModel();
+      document.getElementById('bankBadge').textContent = model.bankText;
+
+      const capEl = document.getElementById('elebankCapAlert');
+      if (model.isEleBank) {
+        if (model.loanHKD > 50e6) {
+          capEl.textContent = `⚠️ 貸款額 ${fmtHKM(model.loanHKD)} 超出大象單客 HK$5,000萬上限，建議轉私銀或分拆`;
+          capEl.style.color = '#C97A10';
+        } else if (model.loanHKD > 8e6) {
+          capEl.textContent = `✅ 參考貸款 ${fmtHKM(model.loanHKD)}（HK$5,000萬參考額度內｜大額須查冊審批）`;
+          capEl.style.color = '#0F6B4F';
+        } else {
+          capEl.textContent = `✅ 參考貸款 ${fmtHKM(model.loanHKD)}（一般資產審批區間）`;
+          capEl.style.color = '#0F6B4F';
+        }
+      } else {
+        capEl.textContent = `🏦 私銀貸款約 ${fmtHKM(model.loanHKD)}（可配股債質押進一步降首期）`;
+        capEl.style.color = '#526066';
+      }
+
+      const outlayPctPrem = (model.outlayHKD / model.premHKD) * 100;
+      const outlayPctSA = (model.outlayHKD / model.saHKD) * 100;
+      document.getElementById('kpiOutlay').textContent = fmtHKM(model.outlayHKD);
+      document.getElementById('kpiOutlaySub').textContent =
+        `總保費 ${fmtHKM(model.premHKD)}｜佔保費 ${outlayPctPrem.toFixed(1)}%` + (state.mode !== 'iw' ? `（佔保額 ${outlayPctSA.toFixed(2)}%）` : '');
+
+      const lev = model.day1NetDB / model.outlayHKD;
+      document.getElementById('kpiNetDB').textContent = fmtHKM(model.day1NetDB);
+      document.getElementById('kpiNetDBSub').textContent =
+        `即時本金槓桿 ${lev.toFixed(1)} 倍｜年息約 ${fmtHKM(model.annInt)} (${((model.annInt / Math.max(1, model.day1NetDB)) * 100).toFixed(2)}%)`;
+
+      const r10 = model.rows.find(x => x.y === 10);
+      const r20 = model.rows.find(x => x.y === 20);
+      const k10 = document.getElementById('kpiY10');
+      k10.textContent = fmtSignHKM(r10.pl);
+      k10.style.color = r10.pl >= 0 ? '#0F6B4F' : '#B83A2D';
+      document.getElementById('kpiY10Sub').textContent =
+        `退保實袋 ${fmtHKM(r10.netEq)}｜融資 IRR ${r10.irr <= -0.99 ? '<-99%' : (r10.irr * 100).toFixed(2) + '%'}`;
+
+      const k20 = document.getElementById('kpiY20');
+      k20.textContent = fmtSignHKM(r20.pl);
+      k20.style.color = r20.pl >= 0 ? '#0F6B4F' : '#B83A2D';
+      document.getElementById('kpiY20Sub').textContent =
+        `退保實袋 ${fmtHKM(r20.netEq)}｜融資 IRR ${r20.irr <= -0.99 ? '<-99%' : (r20.irr * 100).toFixed(2) + '%'}`;
+
+      const insightEl = document.getElementById('strategyInsight');
+      if (state.mode === 'combo') {
+        insightEl.innerHTML = `<strong>🏆 主席實戰話術（左盾右劍）：</strong>只動用 <strong>${fmtHKM(model.outlayHKD)}</strong>（免留存、免押股票），第一日鎖定 <strong>${fmtHKM(model.day1NetDB)}</strong> 指定受益人免稅現金池（<strong>${lev.toFixed(1)} 倍</strong>）；如果 10 年長命健在，生人退保盈虧 <strong>${fmtSignHKM(r10.pl)}</strong>（基本抵銷利息，等同免費享 10 年大額保護傘），第 20 年更可賺 <strong>${fmtSignHKM(r20.pl)}</strong>！`;
+      } else if (state.mode === 'gf2') {
+        insightEl.innerHTML = `<strong>🛡️ 創逸致富 II 定位提醒：</strong>用極低首期（僅保額 <strong>${outlayPctSA.toFixed(2)}%</strong>）經 95% 融資鎖定 <strong>${fmtHKM(model.day1NetDB)}</strong> 淨人壽池（<strong>${lev.toFixed(1)} 倍</strong>），第 20 年 100% 保證回本、永不斷單且免 PI。注意：單買此計劃作 10–20 年生人退保會呈負息差（適合「終身留身故金」或加配《非凡匯聚》平衡息差）。`;
+      } else if (state.mode === 'if') {
+        insightEl.innerHTML = `<strong>💎 非凡致富 (IUL) 定位：</strong>目前選擇 <strong>${state.age} 歲${state.gender === 'M' ? '男' : '女'}</strong>，首期本金僅佔保額 <strong>${outlayPctSA.toFixed(2)}%</strong>，即時鎖定 <strong>${lev.toFixed(1)} 倍</strong>免稅身故池！第 15 年後免除行政費及退保費，第 20 年生人退保盈虧 <strong>${fmtSignHKM(r20.pl)}</strong>。須經私人銀行承做並具備 PI 資格。`;
+      } else {
+        insightEl.innerHTML = `<strong>📈 非凡匯聚 (IUL) 定位：</strong>無 COI 拖累、第 8 年保證回本（3.15% 累積保證），第 10 年生人退保已淨賺 <strong>${fmtSignHKM(r10.pl)}</strong>，第 20 年淨賺 <strong>${fmtSignHKM(r20.pl)}</strong>，另支援「富傳家」跨代分拆保單（不含大額身故倍數）。`;
+      }
+
+      document.getElementById('tableSubtitle').textContent = `利率 ${state.rate.toFixed(2)}%｜成數 ${state.ltv}%｜單位：HKD`;
+      document.getElementById('detailRows').innerHTML = model.rows.map(r => `
+        <tr class="hover:bg-[#EEF4F2]/60">
+          <td class="py-2.5 pr-3 font-semibold">第 ${r.y} 年（${r.ageAt} 歲）</td>
+          <td class="py-2.5 px-3 text-right">${fmtHKM(r.csvHKD)}</td>
+          <td class="py-2.5 px-3 text-right font-semibold">${fmtHKM(r.netEq)}</td>
+          <td class="py-2.5 px-3 text-right text-[var(--muted-foreground)]">${fmtHKM(r.cumCost)}</td>
+          <td class="py-2.5 px-3 text-right font-bold" style="color:${r.pl >= 0 ? '#0F6B4F' : '#B83A2D'}">${fmtSignHKM(r.pl)}</td>
+          <td class="py-2.5 px-3 text-right">${r.irr <= -0.99 ? '斷單/負值' : (r.irr * 100).toFixed(2) + '%'}</td>
+          <td class="py-2.5 pl-3 text-right font-bold" style="color:#0F3D32">${r.netDB <= 0 ? '保單失效' : fmtHKM(r.netDB)}</td>
+        </tr>
+      `).join('');
+
+      renderTimelineSVG(model);
+      renderAgeSVG();
+    }
+
+    document.querySelectorAll('#modeTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.mode;
+        state.ltv = (state.mode === 'if') ? 90 : 95;
+        document.getElementById('ltvSlider').value = state.ltv;
+        updateUI();
+      });
+    });
+
+    document.getElementById('scaleSlider').addEventListener('input', e => { state.scale = +e.target.value; updateUI(); });
+    document.getElementById('genderSelect').addEventListener('change', e => { state.gender = e.target.value; updateUI(); });
+    document.getElementById('ageSelect').addEventListener('change', e => { state.age = +e.target.value; updateUI(); });
+    document.getElementById('ltvSlider').addEventListener('input', e => { state.ltv = +e.target.value; updateUI(); });
+    document.getElementById('rateSlider').addEventListener('input', e => { state.rate = +e.target.value; updateUI(); });
+    document.querySelectorAll('input[name="scenario"]').forEach(r => {
+      r.addEventListener('change', e => { state.scenario = e.target.value; updateUI(); });
+    });
+    document.getElementById('presetCut').addEventListener('click', () => { state.rate = 3.5; document.getElementById('rateSlider').value = 3.5; updateUI(); });
+    document.getElementById('presetBase').addEventListener('click', () => { state.rate = 4.5; document.getElementById('rateSlider').value = 4.5; updateUI(); });
+    document.getElementById('presetStress').addEventListener('click', () => { state.rate = 5.5; document.getElementById('rateSlider').value = 5.5; updateUI(); });
+
+    updateUI();
+  </script>
+</body>
+</html>
